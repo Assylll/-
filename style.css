@@ -1,0 +1,81 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: whitesmoke;
+  font-family: Arial, sans-serif;
+  overflow: hidden; /* скрыть скролл, кнопки будут внутри окна */
+}
+
+.wrapper {
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+  max-width: 900px;
+}
+
+h2 {
+  font-size: 3em;
+  color: #e94d58;
+  margin: 15px 0;
+}
+
+.gif {
+  width: 260px;
+  max-width: 80vw;
+  display: block;
+  margin: 0 auto;
+}
+
+.btn-group {
+  margin-top: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  position: relative; /* для начального позиционирования */
+  height: 70px; /* резервируем высоту, чтобы кнопки не скакали при переходе в absolute */
+}
+
+/* базовые стили кнопок */
+button {
+  width: 150px;
+  height: 52px;
+  font-size: 1.15rem;
+  border-radius: 30px;
+  cursor: pointer;
+  outline: none;
+  border: 2px solid #e94d58;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.18);
+  background: white;
+  color: #e94d58;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.yes-btn { background: #e94d58; color: #fff; border-color: #e94d58; }
+
+/* когда кнопка будет абсолютной — сделаем плавную позицию (для ощущения "прыжка") */
+.no-btn {
+  position: relative; /* начально relative => в потоке, при первом прыжке станет absolute */
+  will-change: left, top;
+}
+
+/* мобильная раскладка — кнопки друг под другом */
+@media (max-width: 520px) {
+  h2 { font-size: 2em; }
+  .gif { width: 200px; }
+  .btn-group {
+    flex-direction: column;
+    gap: 16px;
+    height: auto;
+  }
+  button { width: 80%; max-width: 360px; font-size: 1.05rem; }
+  /* на мобильных увеличим область прыжка (чтобы было видно эффект) */
+}
